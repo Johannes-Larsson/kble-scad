@@ -28,18 +28,27 @@ def parse_board(data):
         y += 1
     return ret
 
-def render_board(board, output_file):
+def preprocess(board):
     plate = {}
-    plate['w'] = max([k[0]+k[2] for k in board])
-    plate['h'] = max([k[1]+k[3] for k in board])
-    print(f"max x is {plate['w']}")
-    print(f"max y is {plate['h']}")
 
     plate['x0'] = min([k[0] for k in board])
     plate['y0'] = min([k[1] for k in board])
     print(f"min x is {plate['x0']}")
     print(f"min y is {plate['y0']}")
 
+    plate['x1'] = max([k[0]+k[2] for k in board])
+    plate['y1'] = max([k[1]+k[3] for k in board])
+    print(f"max x is {plate['x1']}")
+    print(f"max y is {plate['y1']}")
+
+    plate['w'] = plate['x1'] - plate['x0']
+    plate['h'] = plate['y1'] - plate['y0']
+
+    board = [(k[0]-plate['x0'],k[1]-plate['y0'],k[2],k[3]) for k in board]
+
+    return (board, plate)
+
+def render_board(board, plate, output_file):
     env = Environment(loader=FileSystemLoader("."))
     template = env.get_template("template.scad")
     with open(output_file, "w") as f:
@@ -57,6 +66,7 @@ def main():
         data = json5.loads(f"[{text}]")
 
     board = parse_board(data)
-    render_board(board, args.output_file)
+    (board,plate) = preprocess(board)
+    render_board(board, plate, args.output_file)
 
 main()
