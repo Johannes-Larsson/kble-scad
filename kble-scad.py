@@ -11,7 +11,7 @@ def parse_board(data):
         h = 1
         for e in row:
             if isinstance(e, str):
-                ret.append((x,y,w,h))
+                ret.append((x,-y,w,h))
                 print(f"key at {x},{y}, w={w}, h={h}")
                 x += w
                 w = 1
@@ -50,7 +50,7 @@ def preprocess(board):
 
 def render_board(board, plate, output_file):
     env = Environment(loader=FileSystemLoader("."))
-    template = env.get_template("template.scad")
+    template = env.get_template("templates/template.scad")
     with open(output_file, "w") as f:
         f.write(template.render(plate=plate, keys=board))
 
