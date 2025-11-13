@@ -1,49 +1,7 @@
-module cube_r(x,y,z,r,center=false) {
-    if (!center)  {
-        translate([r,0,0])
-            cube([x-2*r,y,z],center=false);
-        translate([0,r,0])
-            cube([x,y-2*r,z],center=false);
+include <../lib/cube_r.scad>
+include <../lib/keyswitch.scad>
 
-        translate([r,r,0])
-            cylinder(h=z,r=r);
-        translate([x-r,r,0])
-            cylinder(h=z,r=r);
-        translate([r,y-r,0])
-            cylinder(h=z,r=r);
-        translate([x-r,y-r,0])
-            cylinder(h=z,r=r);
-    } else {
-        cube([x-2*r,y,z],center=true);
-        cube([x,y-2*r,z],center=true);
-
-        translate([-x/2+r,-y/2+r,-z/2])
-            cylinder(h=z,r=r);
-        translate([x/2-r,-y/2+r,-z/2])
-            cylinder(h=z,r=r);
-        translate([-x/2+r,y/2-r,-z/2])
-            cylinder(h=z,r=r);
-        translate([x/2-r,y/2-r,-z/2])
-            cylinder(h=z,r=r);
-    }
-}
-
-module keyswitch(x,y,w,h) {
-    mount_diff = (pitch-mount_size)/2;
-    cutout_diff = (pitch-$bottom_cutout)/2;
-
-    translate([x*pitch,y*pitch,0]) {
-        // switch cutout
-        translate([mount_diff, mount_diff, bottom_clearance])
-            cube([mount_size,mount_size,$plate_thickness+e]);
-
-        // bottom clerance
-        translate([-(w-1)/2*pitch+cutout_diff, -(h-1)/2*pitch+cutout_diff, -e])
-            cube_r($bottom_cutout*w,$bottom_cutout*h,bottom_clearance+2*e,2);
-    }
-}
-
-$fn=10;
+$fn=20;
 e=0.01;
 pitch=19.05;
 mount_size=14;
