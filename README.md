@@ -6,11 +6,10 @@ The output is generated based on jinja templates, which contain parameters the u
 
 ## Usage
 
-````python3 kble-scad.py input/my-keyboard.json output/my-keyboard.scad````
+````python3 kble-scad.py input/my-keyboard.json --template template.scad -e 3mf````
 
-Then `my-keyboard.scad` can be opened in the OpenSCAD GUI, or directly compiled to a 3D-model by doing
-
-````openscad output/my-keyboard.scad -o output/my-keyboard.3mf````
+This produces `output/my-keyboard-template.scad` which can be opened in the OpenSCAD GUI,
+and it is also exported into `exports/my-keyboard-template.3mf`.
 
 ## Example
 
