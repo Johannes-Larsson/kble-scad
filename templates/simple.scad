@@ -9,9 +9,9 @@ mount_size=14;
 // User Params
 $margin=2; // extra space around edges of plate
 $corner_rad=5; // plate corner radius
-$wire_relief=5; // depth of cut on bottom for handwiring
-$plate_thickness=1; // thickness of main plate part
-$tot_thickness = 10; // total thickness of the whole part. for pcbs: 5 mm, for handwiring, more than 8.5
+$wire_relief=0; // depth of cut on bottom for handwiring
+$plate_thickness=1.5; // thickness of main plate part
+$tot_thickness = 5; // total thickness of the whole part. for pcbs: 5 mm, for handwiring, more than 8.5
 $bottom_cutout=18; // side length of cutout under each switch. is scaled by keycap width/height
 
 // helpers

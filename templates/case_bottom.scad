@@ -11,7 +11,8 @@ $corner_rad=5; // plate corner radius
 $tot_thickness = 10; // total thickness of the inside cavity. for pcbs: 5 mm, for handwiring, more than 8.5
 $bottom_thickness=2; // thickness of case bottom
 
-$screw_head_rad=5.5/2;
+// this is for M3 countersunk screws
+$screw_head_rad=6.25/2;
 $thread_clearance_r=3.5/2;
 
 // helpers
